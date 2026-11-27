@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Like Card</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: #111111;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 380px;
+      padding: 24px;
+      background: #1c1c1c;
+      border: 1px solid #333333;
+      border-radius: 16px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+
+    .card p {
+      color: #aaaaaa;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+    }
+
+    .like-button {
+      padding: 10px 20px;
+      border: 1px solid #555555;
+      border-radius: 8px;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+    }
+
+    .like-button.liked {
+      background: #dc2626;
+      border-color: #dc2626;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <article class="card">
+    <h2>Hey, it's me Devlearn.</h2>
+
+    <p>
+      Like so that I will be accepted as a dev.
+    </p>
+
+    <div class="card-footer">
+      <span>
+        <span id="likeCount">0</span> Likes
+      </span>
+
+      <button class="like-button" id="likeButton">
+        ♥ Like
+      </button>
+    </div>
+  </article>
+
+  <script>
+    const likeButton = document.getElementById("likeButton");
+    const likeCount = document.getElementById("likeCount");
+
+    let likes = 0;
+    let isLiked = false;
+
+    likeButton.addEventListener("click", () => {
+      if (isLiked) {
+        likes--;
+        isLiked = false;
+        likeButton.textContent = "♥ Like";
+        likeButton.classList.remove("liked");
+      } else {
+        likes++;
+        isLiked = true;
+        likeButton.textContent = "♥ Liked";
+        likeButton.classList.add("liked");
+      }
+
+      likeCount.textContent = likes;
+    });
+  </script>
+
+</body>
+</html>
